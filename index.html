@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FK Královice – futsal</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 600; src: url(assets/fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 600; src: url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 800; src: url(assets/fonts/barlow-condensed-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 800; src: url(assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-style: italic; font-display: swap; font-weight: 800; src: url(assets/fonts/barlow-condensed-latin-ext-800-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; font-style: italic; font-display: swap; font-weight: 800; src: url(assets/fonts/barlow-condensed-latin-800-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* VOICE: hrdý okresní klub, sebevědomě a bez přehánění – jako web ligového týmu
+   IDEA: klubová vlajka a „roztržený papír“ z instagramových grafik klubu
+   PICTURE: hero se zlatým erbem s koněm, kapitánem a brankářem po stranách
+   COLOUR and TYPE: černá (dresy), klubová zlatá #d9b24c, bílá; Barlow Condensed 800 italic + Inter
+   LAYOUT: hero → match centrum → tabulka a střelci → rozpis → tým → dresy → klub → partneři → kontakt */
+:root{color-scheme:light dark;--gold:#d9b24c;--gold2:#b8902f;--blk:#0e0e0e;--bg:light-dark(#f4f1ea,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mut:light-dark(#5f5a50,#a7a196);--line:light-dark(#e2dccd,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:22px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.dark{background:var(--blk);color:#f1eee6}
+.goldb{background:var(--gold);color:#111}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0b0b0b;color:#fff;border-bottom:3px solid var(--gold)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:22px;letter-spacing:.5px}
+.brand img{height:42px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:4px}
+.links a:hover,.links a:focus-visible{background:#222;color:var(--gold);outline:none}
+@media(max-width:820px){.links a:not(.k){display:none}}
+/* hero */
+.hero{position:relative;background:var(--blk);color:#fff;overflow:hidden;min-height:min(78vh,640px);display:grid;place-items:center;text-align:center;padding:48px 16px 90px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 68%,var(--gold) 68% 82%,transparent 82%),repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 22px)}
+.hero .c{position:relative;z-index:2}
+.hero .crest{width:clamp(140px,19vw,200px);filter:drop-shadow(0 10px 18px #000c);margin-bottom:10px}
+.hero h1{font-size:clamp(56px,11vw,124px);letter-spacing:1px;text-shadow:0 4px 0 #000}
+.hero .sub{font-family:"Barlow Condensed";font-weight:600;font-size:clamp(18px,2.4vw,24px);letter-spacing:2px;color:#fff;text-shadow:0 2px 6px #000;margin:6px 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--gold);font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:19px;text-transform:uppercase;text-decoration:none;margin:4px;background:#000c;color:#fff;cursor:pointer}
+.btn.f{background:var(--gold);color:#111}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tear{height:34px;background:var(--bg);margin-top:-34px;position:relative;z-index:3;clip-path:polygon(0 60%,4% 35%,9% 55%,14% 30%,20% 50%,26% 25%,31% 48%,37% 30%,43% 55%,49% 28%,55% 50%,61% 32%,67% 52%,73% 26%,79% 46%,85% 30%,91% 54%,96% 34%,100% 48%,100% 100%,0 100%)}
+/* match centre */
+.mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);padding:22px;box-shadow:0 2px 0 var(--line)}
+.box .lbl{font-weight:600;font-size:14px;color:var(--mut);margin-bottom:12px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.tm img{width:64px;height:64px;object-fit:contain}
+.tm b{display:block;font-size:15px;line-height:1.2;margin-top:6px}
+.sc{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:56px;white-space:nowrap}
+.sc .w{color:var(--gold2)}
+.goals{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+.cd{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.cd div{background:var(--blk);color:#fff;width:64px;padding:8px 0;text-align:center}
+.cd b{display:block;font-family:"Barlow Condensed";font-size:30px;color:var(--gold);line-height:1}
+.cd span{font-size:12px}
+.meta{text-align:center;color:var(--mut);font-size:14px;margin-top:4px}
+.also{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;text-align:center}
+/* tables */
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;background:var(--card);color:var(--ink)}
+th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:10px 8px;border-bottom:2px solid var(--ink)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+td.t .tn{display:flex;align-items:center;gap:10px}td.t img{width:26px;height:26px;object-fit:contain;flex:none}
+tr.me td{background:light-dark(#fbf1d6,#2a2414);font-weight:600}
+td b{font-family:"Barlow Condensed";font-size:20px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.sc-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line)}
+.sc-list li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sc-list .n{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:22px;color:var(--gold2)}
+.bar{height:6px;background:var(--gold);margin-top:4px}
+/* fixtures */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.day{margin-bottom:18px}
+.day h3{font-size:22px;padding:8px 12px;background:var(--blk);color:var(--gold)}
+.fx{display:grid;grid-template-columns:64px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:12px;background:var(--card);border-bottom:1px solid var(--line)}
+.fx .tme{font-weight:600;color:var(--mut)}
+.fx .res{font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-align:right;white-space:nowrap}
+.fx .g{display:block;font-size:13px;color:var(--mut)}
+.W{color:#2f8a3d}.L{color:#c0392b}.D{color:var(--mut)}
+/* team */
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pl{background:var(--card);border:1px solid var(--line);padding:14px;position:relative;overflow:hidden}
+.pl .num{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
+.pl b{display:block;font-size:17px}.pl span{font-size:13px;color:var(--mut)}
+.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 24px;margin-top:26px}
+.staff div{border-left:4px solid var(--gold);padding:4px 12px}.staff span{display:block;font-size:13px;color:var(--mut)}
+/* club */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:14px;height:14px;background:var(--blk);border:3px solid var(--gold);border-radius:50%}
+.tl b{font-family:"Barlow Condensed";font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{background:var(--blk);color:#fff;padding:18px}
+.stats b{display:block;font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:clamp(36px,5vw,52px);color:var(--gold);line-height:1}
+/* partners */
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.partners a,.partners div{background:#fff;display:grid;place-items:center;padding:22px;min-height:130px;text-decoration:none;color:#111;border:1px solid #0001}
+.partners img{max-height:78px;max-width:100%}
+.partners small{display:block;text-align:center;font-size:13px;color:#555;margin-top:8px}
+/* kits */
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.kit{background:var(--card);border:1px solid var(--line);padding:18px 14px;text-align:center}
+.kit svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto 10px}
+.kit h3{font-size:24px}.kit p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.ct h3{font-size:24px;color:var(--gold);margin-bottom:8px}
+.ct p{margin:0 0 6px}
+footer{background:#060606;color:#9b968c;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+footer img{height:34px;vertical-align:middle;margin-right:8px}
+@media(prefers-reduced-motion:no-preference){.hero .crest{animation:rise .8s ease-out both}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
+</style>
+</head>
+<body>
+<nav aria-label="Hlavní menu"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.webp" alt="">FK Královice</a>
+  <div class="links"><a href="#zapasy">Zápasy</a><a href="#tabulka">Tabulka</a><a href="#tym">Tým</a><a href="#dresy">Dresy</a><a href="#klub">Klub</a><a href="#partneri">Partneři</a><a class="k" href="#kontakt">Kontakt</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="c">
+    <img class="crest" src="assets/logo-sticker.webp" alt="Erb FK Královice">
+    <h1>FK Královice</h1>
+    <div class="sub">FUTSAL · OKRESNÍ SOUTĚŽ II. TŘÍDY KLADNO</div>
+    <a class="btn f" href="#zapasy">Nejbližší zápas</a><a class="btn" href="#tabulka">Tabulka</a>
+  </div>
+</header>
+<div class="tear"></div>
+
+<section class="band" id="zapasy"><div class="wrap">
+  <h2>Match centrum</h2>
+  <div class="mc" id="mc"></div>
+</div></section>
+
+<section class="band dark" id="tabulka"><div class="wrap two">
+  <div>
+    <h2>Tabulka</h2>
+    <table class="scroll"><thead><tr><th>#</th><th>Tým</th><th>Z</th><th>V-R-P</th><th>Skóre</th><th>Body</th></tr></thead><tbody id="tab"></tbody></table>
+    <p class="note">Okresní soutěž futsalu II. třídy Kladno, sk. A, <span id="po"></span>. Zdroj: is.fotbal.cz.</p>
+  </div>
+  <div>
+    <h2>Střelci</h2>
+    <ul class="sc-list" id="strelci" style="color:var(--ink)"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Rozpis zápasů 2026/27</h2>
+  <div class="tabs" role="group" aria-label="Filtr zápasů"><button data-f="all" aria-pressed="true">Vše</button><button data-f="next" aria-pressed="false">Nadcházející</button><button data-f="done" aria-pressed="false">Odehrané</button></div>
+  <div id="fix"></div>
+  <p class="note">Všechny zápasy se hrají ve sportovní hale Stochov. Hrací čas 2× 15 minut.</p>
+</div></section>
+
+<section class="band goldb" id="tym"><div class="wrap">
+  <h2>Tým</h2>
+  <div class="squad" id="squad"></div>
+  <div class="staff">
+    <div><span>Trenér</span>Richard Svoboda</div><div><span>Trenér</span>Martin Nový</div><div><span>Kapitán</span>Pavel Vágner</div><div><span>Vedoucí týmu</span>Klára Šofrová</div>
+  </div>
+</div></section>
+
+<section class="band" id="dresy"><div class="wrap">
+  <h2>Dresy</h2>
+  <div class="kits" id="kits"></div>
+  <p class="note">Dresy Macron s klubovým potiskem.</p>
+</div></section>
+
+<section class="band" id="klub"><div class="wrap two">
+  <div>
+    <h2>Klub</h2>
+    <p>FK Královice je futsalový tým z Královic u Slaného. Založila ho parta kamarádů na jaře 2025 a od podzimu 2025 hraje okresní soutěž pod Okresním svazem futsalu Kladno. Klubové barvy jsou černá a zlatá, ve znaku je kůň a hvězdy.</p>
+    <ul class="tl">
+      <li><b>9. 5. 2025</b><br>Zahajovací schůze a vznik týmu</li>
+      <li><b>12. 11. 2025</b><br>První přátelské utkání proti Jarpicím</li>
+      <li><b>23. 11. 2025</b><br>První mistrovský zápas: výhra 2:0 nad 1.DFK Slaný B</li>
+      <li><b>4. 1. 2026</b><br>Pohár SFČR, předkolo: J&amp;S Praha 2:4</li>
+      <li><b>Duben 2026</b><br>První sezóna uzavřena na 5. místě</li>
+      <li><b>Listopad 2026</b><br>Druhá sezóna: po dvou kolech 13 bodů z 15</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Sezóna 2025/26</h2>
+    <div class="stats"><div><b>5.</b>místo z 9</div><div><b>19</b>bodů</div><div><b>24:30</b>skóre</div><div><b>5-4-7</b>V-R-P</div></div>
+    <p class="note">Nejlepší střelec: Pavel Vágner (5 gólů v soutěži, 1 v poháru).</p>
+  </div>
+</div></section>
+
+<section class="band dark" id="partneri"><div class="wrap">
+  <h2>Partneři</h2>
+  <div class="partners">
+    <div><img src="assets/p-dvur.webp" alt="Jezdecké centrum Královický dvůr"><small>Generální partner</small></div>
+    <div><img src="assets/p-generace.webp" alt="Generace – centrum vzdělávání ve Slaném"><small>Hlavní partner</small></div>
+    <div><img src="assets/p-macron.webp" alt="Macron"><small>Dodavatel dresů a vybavení</small></div>
+  </div>
+  <p class="note" style="color:#aaa">Děkujeme také individuálním partnerům klubu.</p>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap ct">
+  <div><h3>Zápasy</h3><p>Sportovní hala Stochov</p><p>Hrací dny vždy v neděli</p></div>
+  <div><h3>Kontakt</h3><p>E-mail: <a href="mailto:fkkralovice@post.cz">fkkralovice@post.cz</a></p><p>Předseda: Ondřej Ježek, <a href="tel:+420773677597">773 677 597</a></p><p>FK Královice z.s., IČO 23828471</p></div>
+  <div><h3>Sledujte nás</h3><p>Instagram: <a href="https://www.instagram.com/fk.kralovice/">@fk.kralovice</a></p><p>Facebook: <a href="https://www.facebook.com/profile.php?id=61596801585839">FK Královice</a></p><p>Svaz: <a href="https://www.okfkladno.cz/">Okresní svaz futsalu Kladno</a></p></div>
+</div></section>
+
+<footer><img src="assets/logo.webp" alt="">© 2026 FK Královice · Futsal · Okres Kladno</footer>
+
+<script>
+{
+const L={kr:'logo',sl:'slany',st:'stehelceves',do:'dobrichovice',vi:'vinarice',so:'stochov',bu:'bustehrad',br:'brandysek'};
+const N={kr:'FK Královice',sl:'1.DFK Slaný B',st:'SK Stehelčeves',do:'Sokol Dobřichovice',vi:'RB Vinařice B',so:'FC StaLuPa Stochov',bu:'FC Hornets Buštěhrad',br:'F.C. Brandýsek B'};
+const img=k=>`<img src="assets/${L[k]}.webp" alt="" loading="lazy">`;
+// Všechny zápasy soutěže: [čas, domácí, hosté, skóre, střelci FK Královice]. Po hracím dni stačí doplnit skóre (a střelce u zápasů Královic).
+const A=[
+['1. kolo','15. 11. 2026',[['9:00','so','bu','2:2'],['9:35','vi','br','1:3'],['10:10','so','br','1:4'],['10:45','vi','bu','2:2'],['11:20','kr','sl','4:0','Vágner 2x, Lisec, Grünwald'],['11:55','do','st','5:0'],['12:30','kr','st','4:0','Vágner 2x, Lisec, Ježek O.'],['13:05','do','sl','3:1'],['13:40','kr','do','1:1','Vágner']]],
+['2. kolo','29. 11. 2026',[['9:00','bu','st','5:0'],['9:35','br','sl','5:0'],['10:10','bu','sl','1:1'],['10:45','br','st','8:1'],['11:20','bu','br','1:1'],['11:55','vi','kr','0:5','Lisec 3x, Vaktor L., Husnaj'],['12:30','so','do','1:5'],['13:05','vi','do','1:1'],['13:40','so','kr','3:4','Lisec 3x, Grünwald'],['14:15','so','vi','2:4']]],
+['3. kolo','13. 12. 2026',[['9:00','do','br'],['9:35','kr','bu'],['10:10','do','bu'],['10:45','kr','br'],['11:20','sl','so'],['11:55','st','vi'],['12:30','sl','vi'],['13:05','st','so'],['13:40','sl','st']]],
+['4. kolo','10. 1. 2027',[['9:00','st','do'],['9:35','sl','kr'],['10:10','st','kr'],['10:45','sl','do'],['11:20','do','kr'],['11:55','br','vi'],['12:30','bu','so'],['13:05','br','so'],['13:40','bu','vi']]],
+['5. kolo','24. 1. 2027',[['9:00','kr','so'],['9:35','do','vi'],['10:10','kr','vi'],['10:45','do','so'],['11:20','vi','so'],['11:55','sl','bu'],['12:30','st','br'],['13:05','sl','br'],['13:40','st','bu'],['14:15','br','bu']]],
+['6. kolo','7. 2. 2027',[['9:00','so','sl'],['9:35','vi','st'],['10:10','so','st'],['10:45','vi','sl'],['11:20','st','sl'],['11:55','bu','kr'],['12:30','br','do'],['13:05','bu','do'],['13:40','br','kr']]],
+['7. kolo','21. 2. 2027',[['9:00','do','st'],['9:35','kr','st'],['10:10','do','sl'],['10:45','kr','do'],['11:20','kr','sl'],['11:55','vi','br'],['12:30','so','br'],['13:05','vi','bu'],['13:40','so','bu']]],
+['8. kolo','7. 3. 2027',[['9:00','vi','kr'],['9:35','so','do'],['10:10','vi','do'],['10:45','so','kr'],['11:20','so','vi'],['11:55','bu','st'],['12:30','br','sl'],['13:05','bu','sl'],['13:40','br','st'],['14:15','bu','br']]],
+['9. kolo','21. 3. 2027',[['9:00','sl','so'],['9:35','st','vi'],['10:10','sl','vi'],['10:45','st','so'],['11:20','sl','st'],['11:55','do','br'],['12:30','kr','bu'],['13:05','do','bu'],['13:40','kr','br']]]];
+const F=A.map(d=>[d[0],d[1],d[2].filter(m=>m[1]=='kr'||m[2]=='kr')]);
+// tabulka se počítá z výsledků: body, rozdíl skóre, vstřelené góly
+const T={};Object.keys(N).forEach(k=>T[k]={k,z:0,v:0,r:0,p:0,g:0,o:0});
+A.forEach(d=>d[2].forEach(m=>{if(!m[3])return;const[a,b]=m[3].split(':').map(Number),h=T[m[1]],g=T[m[2]];h.z++;g.z++;h.g+=a;h.o+=b;g.g+=b;g.o+=a;if(a>b){h.v++;g.p++}else if(a<b){g.v++;h.p++}else{h.r++;g.r++}}));
+const tab=Object.values(T).map(t=>({...t,b:t.v*3+t.r})).sort((x,y)=>y.b-x.b||(y.g-y.o)-(x.g-x.o)||y.g-x.g);
+document.getElementById('tab').innerHTML=tab.map((t,i)=>`<tr class="${t.k=='kr'?'me':''}"><td>${i+1}</td><td class="t"><span class="tn">${img(t.k)}${N[t.k]}</span></td><td>${t.z}</td><td>${t.v}-${t.r}-${t.p}</td><td>${t.g}:${t.o}</td><td><b>${t.b}</b></td></tr>`).join('');
+const hd=A.filter(d=>d[2].every(m=>m[3])).length;document.getElementById('po').textContent=hd?`po ${hd}. hracím dni`:'před začátkem soutěže';
+// střelci se počítají ze zápisů u zápasů Královic
+const G={};F.forEach(d=>d[2].forEach(m=>{if(!m[4])return;m[4].split(',').forEach(x=>{const mm=x.trim().match(/^(.*?)(?:\s+(\d+)x)?$/);G[mm[1]]=(G[mm[1]]||0)+(+mm[2]||1)})}));
+const FN={'Vágner':'Pavel Vágner','Lisec':'Max Lisec','Grünwald':'Jan Grünwald','Ježek O.':'Ondřej Ježek','Ježek R.':'Rostislav Ježek','Vaktor L.':'Lukáš Vaktor','Vaktor I.':'Ivan Vaktor','Husnaj':'Jan Husnaj','Goliáš':'Ján Goliáš','Gerhardt':'Jiří Gerhardt','Zelenka':'Michal Zelenka','Hnilička':'Ondřej Hnilička','Náprstek':'Štěpán Náprstek','Peroutka':'Tomáš Peroutka'};
+const sc=Object.entries(G).map(([k,v])=>[FN[k]||k,v]).sort((a,b)=>b[1]-a[1]);
+document.getElementById('strelci').innerHTML=sc.map((s,i)=>`<li><span class="n">${i+1}.</span><div>${s[0]}<div class="bar" style="width:${s[1]/sc[0][1]*100}%"></div></div><b>${s[1]}</b></li>`).join('');
+const cls=(m)=>{if(!m[3])return'';const[a,b]=m[3].split(':').map(Number);const us=m[1]=='kr'?a:b,th=m[1]=='kr'?b:a;return us>th?'W':us<th?'L':'D'};
+const draw=f=>{document.getElementById('fix').innerHTML=F.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day"><h3>${d[0]} · ${d[1]}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
+draw('all');
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)}));
+const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['4','Tomáš Peroutka'],['5','Ján Goliáš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
+document.getElementById('squad').innerHTML=P.map(p=>`<div class="pl"><div class="num">${p[0]}</div><b>${p[1]}</b>${p[2]?`<span>${p[2]}</span>`:''}</div>`).join('');
+const iso=(d,t)=>{const[D,M,Y]=d.split('.').map(x=>x.trim());const[h,mi]=t.split(':');return new Date(`${Y}-${M.padStart(2,'0')}-${D.padStart(2,'0')}T${h.padStart(2,'0')}:${mi}:00+01:00`)};
+const R=F.map(d=>({k:d[0],d:d[1],m:d[2]}));
+const done=R.filter(d=>d.m.every(m=>m[3])),last=done[done.length-1],nxt=R.find(d=>d.m.some(m=>!m[3]));
+const side=k=>`<div class="tm">${img(k)}<b>${N[k]}</b></div>`;
+const our=m=>{const[a,b]=m[3].split(':');return m[1]=='kr'?`${a} : ${b}`:`${b} : ${a}`};
+const opp=m=>m[1]=='kr'?m[2]:m[1];
+let h='';
+if(last){const m=last.m[last.m.length-1],o=last.m.slice(0,-1);
+h+=`<div class="box"><div class="lbl">Poslední zápas · ${last.k} · ne ${last.d} · SH Stochov</div><div class="vs">${side('kr')}<div class="sc">${our(m)}</div>${side(opp(m))}</div>${m[4]?`<div class="goals">⚽ ${m[4]}</div>`:''}${o.length?`<div class="also">Ten samý den: ${o.map(x=>`<b>${our(x).replace(/ /g,'')}</b> s ${N[opp(x)]}`).join(' a ')}</div>`:''}</div>`}
+let KO=0;
+if(nxt){const m=nxt.m.find(x=>!x[3]),o=nxt.m.filter(x=>x!==m&&!x[3]);KO=iso(nxt.d,m[0]).getTime();
+h+=`<div class="box"><div class="lbl">Příští zápas · ${nxt.k} · ne ${nxt.d} · SH Stochov</div><div class="vs">${side(m[1])}<div class="sc" style="font-size:44px">${m[0]}</div>${side(m[2])}</div><div class="cd" aria-live="off"><div><b id="cd-d">–</b><span>dní</span></div><div><b id="cd-h">–</b><span>hodin</span></div><div><b id="cd-m">–</b><span>minut</span></div></div>${o.map(x=>`<div class="also">${x[0]} · ${x[1]=='kr'?'<b>'+N.kr+'</b>':N[x[1]]} – ${x[2]=='kr'?'<b>'+N.kr+'</b>':N[x[2]]}</div>`).join('')}</div>`}
+document.getElementById('mc').innerHTML=h;
+const tick=()=>{if(!KO)return;let s=Math.max(0,(KO-Date.now())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=String(h).padStart(2,'0');document.getElementById('cd-m').textContent=String(m).padStart(2,'0')};
+tick();setInterval(tick,30000);
+let kid=0;
+const kit=o=>{const i=++kid,ink=o.dark?'w':'k',sink=o.sdark?'w':'k';
+const pat=o.pat=='d'?`<pattern id="p${i}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/></pattern>`:`<pattern id="p${i}" width="10" height="9" patternUnits="userSpaceOnUse"><rect y="0" width="10" height="3.5" fill="#000" fill-opacity=".045"/></pattern>`;
+const body="M84 22 Q110 38 136 22 L160 30 L176 44 L192 86 L170 96 L156 74 L152 130 L154 184 Q110 192 66 184 L68 130 L64 74 L50 96 L28 86 L44 44 L60 30Z";
+const spon=`<image href="assets/${o.dark?'p-dvur-w':'p-dvur'}.webp" x="74" y="92" width="72" height="23"/>`;
+return `<svg viewBox="0 0 220 372" aria-hidden="true"><defs>${pat}<pattern id="t${i}" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L6 0 L12 10Z" fill="#fff" fill-opacity=".07"/><path d="M3 10 L6 5 L9 10Z" fill="#000" fill-opacity=".25"/></pattern><clipPath id="c${i}"><path d="${body}"/></clipPath><linearGradient id="g${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient></defs>
+<g clip-path="url(#c${i})"><rect width="220" height="200" fill="${o.sh}"/>${o.v?'':`<rect width="220" height="200" fill="url(#p${i})"/>`}
+<path d="M60 30 L84 22 L94 32 L68 80 L64 74 L50 96 L28 86 L44 44Z M160 30 L136 22 L126 32 L152 80 L156 74 L170 96 L192 86 L176 44Z" fill="${o.sl}"/>
+<path d="M28 86 L50 96 L53 89 L31 79Z M192 86 L170 96 L167 89 L189 79Z" fill="${o.cuff}"/>${o.v?`<path d="M56 30 L110 140 L164 30Z" fill="url(#t${i})"/><path d="M46 42 L56 30 L110 140 L164 30 L174 42 L110 166Z" fill="${o.vb}"/><path d="M28 98 L36 102 L40 94 L32 90Z" fill="#fff" opacity=".0"/>`:''}
+<rect width="220" height="200" fill="url(#g${i})"/></g>
+<path d="M84 22 Q110 38 136 22 L131 20 Q110 32 89 20Z" fill="${o.col}"/><path d="M98 30 L110 46 L122 30 Q110 36 98 30Z" fill="${o.col}"/>
+<image href="assets/macron-${ink}.webp" x="76" y="52" width="13" height="15"/>${o.v?`<image href="assets/macron-w.webp" x="34" y="80" width="8" height="9" transform="rotate(24 38 84)"/><image href="assets/macron-w.webp" x="178" y="80" width="8" height="9" transform="rotate(-24 182 84)"/>`:''}
+<image href="assets/logo.webp" x="127" y="48" width="18" height="22"/>
+${spon}
+<path d="M70 194 L150 194 L156 274 L114 278 L110 256 L106 278 L64 274Z" fill="${o.shorts}"/>
+<rect x="70" y="194" width="80" height="7" fill="#000" fill-opacity=".08"/>
+<path d="M67 222 L71 274 L64 274Z M153 222 L149 274 L156 274Z" fill="#000" fill-opacity=".08"/>
+<image href="assets/logo.webp" x="74" y="250" width="12" height="15"/><image href="assets/macron-${sink}.webp" x="137" y="253" width="9" height="11"/>
+<g transform="translate(105 286) scale(-0.85 1)"><path d="M2 0 H28 Q31 22 27 46 L27 58 Q27 62 31 63 L46 66 Q56 68 56 75 Q56 82 48 82 L10 82 Q2 82 2 74 L1 46 Q-1 22 2 0Z" fill="${o.socks}"/><g fill="#000" fill-opacity=".1"><path d="M1 64 Q1 82 10 82 L15 82 Q8 76 8 64Z M47 66 Q56 68 56 75 Q56 82 48 82 L43 82 Q48 75 43 66Z"/><rect x="2" y="3" width="26" height="1.4"/><rect x="2" y="6.5" width="26" height="1.4"/><rect x="2" y="10" width="26" height="1.4"/><rect x="2" y="13.5" width="26" height="1.4"/></g></g><g transform="translate(115 286) scale(0.85 1)"><path d="M2 0 H28 Q31 22 27 46 L27 58 Q27 62 31 63 L46 66 Q56 68 56 75 Q56 82 48 82 L10 82 Q2 82 2 74 L1 46 Q-1 22 2 0Z" fill="${o.socks}"/><g fill="#000" fill-opacity=".1"><path d="M1 64 Q1 82 10 82 L15 82 Q8 76 8 64Z M47 66 Q56 68 56 75 Q56 82 48 82 L43 82 Q48 75 43 66Z"/><rect x="2" y="3" width="26" height="1.4"/><rect x="2" y="6.5" width="26" height="1.4"/><rect x="2" y="10" width="26" height="1.4"/><rect x="2" y="13.5" width="26" height="1.4"/></g></g>
+</svg>`};
+const K=[['Domácí',kit({sh:'#121212',sl:'#121212',cuff:'#4a4a4a',col:'#121212',vb:'#4a4a4a',pat:'d',v:1,dark:1,sp:'#d9b24c',shorts:'#f6f6f6',socks:'#151515'})],
+['Venkovní',kit({sh:'#f7f7f7',sl:'#f7f7f7',cuff:'#2b3340',col:'#2b3340',pat:'h',spImg:1,shorts:'#f6f6f6',socks:'#f2f2f2'})],
+['Brankář – domácí',kit({sh:'#004225',sl:'#004225',cuff:'#4a4a4a',col:'#003219',vb:'#4a4a4a',pat:'d',v:1,dark:1,sp:'#d9b24c',shorts:'#151515',sdark:1,socks:'#151515'})],
+['Brankář – venkovní',kit({sh:'#b3202a',sl:'#b3202a',cuff:'#f4f4f4',col:'#f4f4f4',pat:'h',dark:1,sp:'#fff',shorts:'#151515',sdark:1,socks:'#151515'})]];
+document.getElementById('kits').innerHTML=K.map(k=>`<div class="kit">${k[1]}<h3>${k[0]}</h3></div>`).join('');
+}
+</script>
+</body>
+</html>
