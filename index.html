@@ -23,8 +23,7 @@
    PICTURE: hero se zlatým erbem s koněm, kapitánem a brankářem po stranách
    COLOUR and TYPE: černá (dresy), klubová zlatá #d9b24c, bílá; Barlow Condensed 800 italic + Inter
    LAYOUT: hero → match centrum → tabulka a střelci → rozpis → tým → dresy → klub → partneři → kontakt */
-:root{color-scheme:light dark;--gold:#d9b24c;--gold2:#b8902f;--blk:#0e0e0e;--bg:light-dark(#f4f1ea,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1eee6);--mut:light-dark(#5f5a50,#a7a196);--line:light-dark(#e2dccd,#2c2c2c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--gold:#d9b24c;--gold2:#b8902f;--blk:#0e0e0e;--bg:#f4f1ea;--card:#fff;--ink:#141414;--mut:#5f5a50;--line:#e2dccd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,7 +78,7 @@ th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:10px
 td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
 td.t .tn{display:flex;align-items:center;gap:10px}td.t img{width:26px;height:26px;object-fit:contain;flex:none}
-tr.me td{background:light-dark(#fbf1d6,#2a2414);font-weight:600}
+tr.me td{background:#fbf1d6;font-weight:600}
 td b{font-family:"Barlow Condensed";font-size:20px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .sc-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line)}
