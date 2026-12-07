@@ -73,6 +73,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .cd b{display:block;font-family:"Barlow Condensed";font-size:30px;color:var(--gold);line-height:1}
 .cd span{font-size:12px}
 .meta{text-align:center;color:var(--mut);font-size:14px;margin-top:4px}
+.cupd h3{background:var(--gold);color:#111}
+.box.cup{border-top:4px solid var(--gold)}
 .also{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;text-align:center}
 /* tables */
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
@@ -191,7 +193,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
   <h2>Rozpis zápasů 2026/27</h2>
   <div class="tabs" role="group" aria-label="Filtr zápasů"><button data-f="all" aria-pressed="true">Vše</button><button data-f="next" aria-pressed="false">Nadcházející</button><button data-f="done" aria-pressed="false">Odehrané</button></div>
   <div id="fix"></div>
-  <p class="note">Všechny zápasy se hrají ve sportovní hale Stochov. Hrací čas 2× 15 minut.</p>
+  <p class="note">Mistrovské zápasy se hrají ve sportovní hale Stochov, hrací čas 2× 15 minut. Předkolo Poháru SFČR se hraje ve sportovní hale Háje ve Slaném.</p>
 </div></section>
 
 <section class="band goldb" id="tym"><div class="wrap">
@@ -248,8 +250,8 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 
 <script>
 {
-const L={kr:'logo',sl:'slany',st:'stehelceves',do:'dobrichovice',vi:'vinarice',so:'stochov',bu:'bustehrad',br:'brandysek'};
-const N={kr:'FK Královice',sl:'1.DFK Slaný B',st:'SK Stehelčeves',do:'Sokol Dobřichovice',vi:'RB Vinařice B',so:'FC StaLuPa Stochov',bu:'FC Hornets Buštěhrad',br:'F.C. Brandýsek B'};
+const L={kr:'logo',sl:'slany',st:'stehelceves',do:'dobrichovice',vi:'vinarice',so:'stochov',bu:'bustehrad',br:'brandysek',un:'union-slany'};
+const N={kr:'FK Královice',sl:'1.DFK Slaný B',st:'SK Stehelčeves',do:'Sokol Dobřichovice',vi:'RB Vinařice B',so:'FC StaLuPa Stochov',bu:'FC Hornets Buštěhrad',br:'F.C. Brandýsek B',un:'FK Union Slaný'};
 const img=k=>`<img src="assets/${L[k]}.webp" alt="" loading="lazy">`;
 // Všechny zápasy soutěže: [čas, domácí, hosté, skóre, střelci FK Královice]. Po hracím dni stačí doplnit skóre (a střelce u zápasů Královic).
 const A=[
@@ -263,8 +265,12 @@ const A=[
 ['8. kolo','7. 3. 2027',[['9:00','vi','kr'],['9:35','so','do'],['10:10','vi','do'],['10:45','so','kr'],['11:20','so','vi'],['11:55','bu','st'],['12:30','br','sl'],['13:05','bu','sl'],['13:40','br','st'],['14:15','bu','br']]],
 ['9. kolo','21. 3. 2027',[['9:00','sl','so'],['9:35','st','vi'],['10:10','sl','vi'],['10:45','st','so'],['11:20','sl','st'],['11:55','do','br'],['12:30','kr','bu'],['13:05','do','bu'],['13:40','kr','br']]]];
 const F=A.map(d=>[d[0],d[1],d[2].filter(m=>m[1]=='kr'||m[2]=='kr')]);
+// Pohár SFČR (do tabulky ani střelců soutěže se nepočítá): [název, datum, [[čas, domácí, hosté, skóre, střelci]], hala, den]. Po zápase doplnit skóre a střelce.
+const C=[['Předkolo Poháru SFČR','2. 1. 2027',[['17:00','kr','un']],'SH Háje Slaný','so']];
+const pd=x=>{const[D,M,Y]=x.split('.').map(Number);return Y*1e4+M*100+D};
+const FX=[...F,...C].sort((a,b)=>pd(a[1])-pd(b[1]));
 // tabulka se počítá z výsledků: body, rozdíl skóre, vstřelené góly
-const T={};Object.keys(N).forEach(k=>T[k]={k,z:0,v:0,r:0,p:0,g:0,o:0});
+const T={};Object.keys(N).filter(k=>k!='un').forEach(k=>T[k]={k,z:0,v:0,r:0,p:0,g:0,o:0});
 A.forEach(d=>d[2].forEach(m=>{if(!m[3])return;const[a,b]=m[3].split(':').map(Number),h=T[m[1]],g=T[m[2]];h.z++;g.z++;h.g+=a;h.o+=b;g.g+=b;g.o+=a;if(a>b){h.v++;g.p++}else if(a<b){g.v++;h.p++}else{h.r++;g.r++}}));
 const tab=Object.values(T).map(t=>({...t,b:t.v*3+t.r})).sort((x,y)=>y.b-x.b||(y.g-y.o)-(x.g-x.o)||y.g-x.g);
 document.getElementById('tab').innerHTML=tab.map((t,i)=>`<tr class="${t.k=='kr'?'me':''}"><td>${i+1}</td><td class="t"><span class="tn">${img(t.k)}${N[t.k]}</span></td><td>${t.z}</td><td>${t.v}-${t.r}-${t.p}</td><td>${t.g}:${t.o}</td><td><b>${t.b}</b></td></tr>`).join('');
@@ -275,7 +281,7 @@ const FN={'Vágner':'Pavel Vágner','Lisec':'Max Lisec','Grünwald':'Jan Grünwa
 const sc=Object.entries(G).map(([k,v])=>[FN[k]||k,v]).sort((a,b)=>b[1]-a[1]);
 document.getElementById('strelci').innerHTML=sc.map((s,i)=>`<li><span class="n">${i+1}.</span><div>${s[0]}<div class="bar" style="width:${s[1]/sc[0][1]*100}%"></div></div><b>${s[1]}</b></li>`).join('');
 const cls=(m)=>{if(!m[3])return'';const[a,b]=m[3].split(':').map(Number);const us=m[1]=='kr'?a:b,th=m[1]=='kr'?b:a;return us>th?'W':us<th?'L':'D'};
-const draw=f=>{document.getElementById('fix').innerHTML=F.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day"><h3>${d[0]} · ${d[1]}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
+const draw=f=>{document.getElementById('fix').innerHTML=FX.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day${d[3]?' cupd':''}"><h3>${d[0]} · ${d[1]}${d[3]?' · '+d[3]:''}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
 draw('all');
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)}));
 const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['3','Michal Hulcr','inj'],['5','Ján Goliaš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['19','Tomáš Peroutka'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
@@ -286,14 +292,18 @@ const done=R.filter(d=>d.m.every(m=>m[3])),last=done[done.length-1],nxt=R.find(d
 const side=k=>`<div class="tm">${img(k)}<b>${N[k]}</b></div>`;
 const our=m=>{const[a,b]=m[3].split(':');return m[1]=='kr'?`${a} : ${b}`:`${b} : ${a}`};
 const opp=m=>m[1]=='kr'?m[2]:m[1];
-let h='';
+const CD=t=>`<div class="cd" aria-live="off" data-ko="${t}"><div><b class="d">–</b><span>dní</span></div><div><b class="h">–</b><span>hodin</span></div><div><b class="m">–</b><span>minut</span></div></div>`;
+let h='';const UP=[];
 if(last){const m=last.m[last.m.length-1],o=last.m.slice(0,-1);
 h+=`<div class="box"><div class="lbl">Poslední zápas · ${last.k} · ne ${last.d} · SH Stochov</div><div class="vs">${side('kr')}<div class="sc">${our(m)}</div>${side(opp(m))}</div>${m[4]?`<div class="goals">⚽ ${m[4]}</div>`:''}${o.length?`<div class="also">Ten samý den: ${o.map(x=>`<b>${our(x).replace(/ /g,'')}</b> s ${N[opp(x)]}`).join(' a ')}</div>`:''}</div>`}
 let KO=0;
 if(nxt){const m=nxt.m.find(x=>!x[3]),o=nxt.m.filter(x=>x!==m&&!x[3]);KO=iso(nxt.d,m[0]).getTime();
-h+=`<div class="box"><div class="lbl">Příští zápas · ${nxt.k} · ne ${nxt.d} · SH Stochov</div><div class="vs">${side(m[1])}<div class="sc" style="font-size:44px">${m[0]}</div>${side(m[2])}</div><div class="cd" aria-live="off"><div><b id="cd-d">–</b><span>dní</span></div><div><b id="cd-h">–</b><span>hodin</span></div><div><b id="cd-m">–</b><span>minut</span></div></div>${o.map(x=>`<div class="also">${x[0]} · ${x[1]=='kr'?'<b>'+N.kr+'</b>':N[x[1]]} – ${x[2]=='kr'?'<b>'+N.kr+'</b>':N[x[2]]}</div>`).join('')}</div>`}
+UP.push([KO,`<div class="box"><div class="lbl">Příští zápas · ${nxt.k} · ne ${nxt.d} · SH Stochov</div><div class="vs">${side(m[1])}<div class="sc" style="font-size:44px">${m[0]}</div>${side(m[2])}</div>${CD(KO)}${o.map(x=>`<div class="also">${x[0]} · ${x[1]=='kr'?'<b>'+N.kr+'</b>':N[x[1]]} – ${x[2]=='kr'?'<b>'+N.kr+'</b>':N[x[2]]}</div>`).join('')}</div>`])}
+C.forEach(c=>{const m=c[2][0],t=iso(c[1],m[0]).getTime();if(m[3]&&Date.now()-t>14*864e5)return;
+UP.push([t,`<div class="box cup"><div class="lbl">${c[0]} · ${c[4]} ${c[1]} · ${c[3]}</div><div class="vs">${side(m[1])}${m[3]?`<div class="sc">${our(m)}</div>`:`<div class="sc" style="font-size:44px">${m[0]}</div>`}${side(m[2])}</div>${m[3]?(m[4]?`<div class="goals">⚽ ${m[4]}</div>`:''):CD(t)}</div>`])});
+UP.sort((a,b)=>a[0]-b[0]).forEach(x=>h+=x[1]);
 document.getElementById('mc').innerHTML=h;
-const tick=()=>{if(!KO)return;let s=Math.max(0,(KO-Date.now())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=String(h).padStart(2,'0');document.getElementById('cd-m').textContent=String(m).padStart(2,'0')};
+const tick=()=>document.querySelectorAll('.cd[data-ko]').forEach(el=>{const K=+el.dataset.ko;if(!K)return;let s=Math.max(0,(K-Date.now())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);el.querySelector('.d').textContent=d;el.querySelector('.h').textContent=String(h).padStart(2,'0');el.querySelector('.m').textContent=String(m).padStart(2,'0')});
 tick();setInterval(tick,30000);
 let kid=0;
 const kit=o=>{const i=++kid,ink=o.dark?'w':'k',sink=o.sdark?'w':'k';
@@ -323,7 +333,7 @@ document.getElementById('kits').innerHTML=K.map(k=>`<div class="kit">${k[1]}<h3>
 // POPUP – pozvánka při otevření webu (jednou za návštěvu). Novou pozvánku nastavíš úpravou POP; po čase „do“ se už neukazuje.
 const POP={do:'2027-01-02T19:00:00+01:00',img:'assets/pohar-union-slany.webp',alt:'Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný',
 k:'Pohár SFČR · regionální předkolo',h:'Pohárové derby',
-t:'Rok 2027 začneme pohárem! V regionálním předkole Poháru SFČR vyzveme FK Union Slaný z krajské soutěže. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit, každý hlas z tribuny se počítá!',
+t:'Rok 2027 začneme pohárem! V regionálním předkole Poháru SFČR vyzveme FK Union Slaný, účastníka Středočeského krajského přeboru. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit, každý hlas z tribuny se počítá!',
 i:['Sobota 2. 1. 2027','17:00','SH Háje Slaný']};
 if(POP&&Date.now()<new Date(POP.do).getTime()){
 const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-labelledby','pop-t');
