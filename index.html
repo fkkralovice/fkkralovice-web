@@ -108,7 +108,7 @@ td b{font-family:"Barlow Condensed";font-size:20px}
 .pl{background:var(--card);border:1px solid var(--line);padding:14px;position:relative;overflow:hidden}
 .pl .num{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
 .pl b{display:block;font-size:17px}.pl span{font-size:13px;color:var(--mut)}
-.pl .flag{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #0002,0 1px 3px #0003}
+.pl .flag{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #0002,0 1px 3px #0003}
 .pl span.inj{color:#c0392b;font-weight:600}
 .staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 24px;margin-top:26px}
 .staff div{border-left:4px solid var(--gold);padding:4px 12px}.staff span{display:block;font-size:13px;color:var(--mut)}
@@ -326,7 +326,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['3','Michal Hulcr','inj'],['5','Ján Goliaš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['19','Tomáš Peroutka'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
 // vlajky hráčů (assets/flag-cz.svg, flag-sk.svg z flag-icons, MIT): výchozí Česko, výjimky v SK
 const SK=['Ján Goliaš'];
-const flag=n=>{const k=SK.includes(n)?'sk':'cz',t=k=='sk'?'Slovensko':'Česko';return `<img class="flag" src="assets/flag-${k}.svg" alt="${t}" title="${t}" width="28" height="28">`};
+const flag=n=>{const k=SK.includes(n)?'sk':'cz',t=k=='sk'?'Slovensko':'Česko';return `<img class="flag" src="assets/flag-${k}.svg" alt="${t}" title="${t}" width="20" height="20">`};
 document.getElementById('squad').innerHTML=P.map(p=>`<div class="pl">${flag(p[1])}<div class="num">${p[0]}</div><b>${p[1]}</b>${p[2]=='inj'?`<span class="inj" title="Dlouhodobě zraněný">✚ zranění</span>`:p[2]?`<span>${p[2]}</span>`:''}</div>`).join('');
 const iso=(d,t)=>{const[D,M,Y]=d.split('.').map(x=>x.trim());const[h,mi]=t.split(':');return new Date(`${Y}-${M.padStart(2,'0')}-${D.padStart(2,'0')}T${h.padStart(2,'0')}:${mi}:00+01:00`)};
 const R=F.map(d=>({k:d[0],d:d[1],m:d[2]}));
