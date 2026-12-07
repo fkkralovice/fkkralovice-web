@@ -79,6 +79,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;white-s
 th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
 td.t .tn{display:flex;align-items:center;gap:10px}td.t img{width:26px;height:26px;object-fit:contain;flex:none}
 tr.me td{background:#fbf1d6;font-weight:600}
+.comp{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,26px);letter-spacing:1.5px;text-transform:uppercase;color:#f1eee6;margin:0 0 20px}
 td b{font-family:"Barlow Condensed";font-size:20px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .sc-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line)}
@@ -101,6 +102,7 @@ td b{font-family:"Barlow Condensed";font-size:20px}
 .pl{background:var(--card);border:1px solid var(--line);padding:14px;position:relative;overflow:hidden}
 .pl .num{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
 .pl b{display:block;font-size:17px}.pl span{font-size:13px;color:var(--mut)}
+.pl span.inj{color:#c0392b;font-weight:600}
 .staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 24px;margin-top:26px}
 .staff div{border-left:4px solid var(--gold);padding:4px 12px}.staff span{display:block;font-size:13px;color:var(--mut)}
 /* club */
@@ -153,9 +155,10 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 
 <section class="band dark" id="tabulka"><div class="wrap two">
   <div>
-    <h2>Tabulka</h2>
+    <h2 style="margin-bottom:6px">Tabulka</h2>
+    <p class="comp">Okresní soutěž II. třídy Kladno</p>
     <table class="scroll"><thead><tr><th>#</th><th>Tým</th><th>Z</th><th>V-R-P</th><th>Skóre</th><th>Body</th></tr></thead><tbody id="tab"></tbody></table>
-    <p class="note">Okresní soutěž futsalu II. třídy Kladno, sk. A, <span id="po"></span>. Zdroj: is.fotbal.cz.</p>
+    
   </div>
   <div>
     <h2>Střelci</h2>
@@ -181,7 +184,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 <section class="band" id="dresy"><div class="wrap">
   <h2>Dresy</h2>
   <div class="kits" id="kits"></div>
-  <p class="note">Dresy Macron s klubovým potiskem.</p>
+  
 </div></section>
 
 <section class="band" id="klub"><div class="wrap two">
@@ -244,7 +247,7 @@ const T={};Object.keys(N).forEach(k=>T[k]={k,z:0,v:0,r:0,p:0,g:0,o:0});
 A.forEach(d=>d[2].forEach(m=>{if(!m[3])return;const[a,b]=m[3].split(':').map(Number),h=T[m[1]],g=T[m[2]];h.z++;g.z++;h.g+=a;h.o+=b;g.g+=b;g.o+=a;if(a>b){h.v++;g.p++}else if(a<b){g.v++;h.p++}else{h.r++;g.r++}}));
 const tab=Object.values(T).map(t=>({...t,b:t.v*3+t.r})).sort((x,y)=>y.b-x.b||(y.g-y.o)-(x.g-x.o)||y.g-x.g);
 document.getElementById('tab').innerHTML=tab.map((t,i)=>`<tr class="${t.k=='kr'?'me':''}"><td>${i+1}</td><td class="t"><span class="tn">${img(t.k)}${N[t.k]}</span></td><td>${t.z}</td><td>${t.v}-${t.r}-${t.p}</td><td>${t.g}:${t.o}</td><td><b>${t.b}</b></td></tr>`).join('');
-const hd=A.filter(d=>d[2].every(m=>m[3])).length;document.getElementById('po').textContent=hd?`po ${hd}. hracím dni`:'před začátkem soutěže';
+
 // střelci se počítají ze zápisů u zápasů Královic
 const G={};F.forEach(d=>d[2].forEach(m=>{if(!m[4])return;m[4].split(',').forEach(x=>{const mm=x.trim().match(/^(.*?)(?:\s+(\d+)x)?$/);G[mm[1]]=(G[mm[1]]||0)+(+mm[2]||1)})}));
 const FN={'Vágner':'Pavel Vágner','Lisec':'Max Lisec','Grünwald':'Jan Grünwald','Ježek O.':'Ondřej Ježek','Ježek R.':'Rostislav Ježek','Vaktor L.':'Lukáš Vaktor','Vaktor I.':'Ivan Vaktor','Husnaj':'Jan Husnaj','Goliaš':'Ján Goliaš','Gerhardt':'Jiří Gerhardt','Zelenka':'Michal Zelenka','Hnilička':'Ondřej Hnilička','Náprstek':'Štěpán Náprstek','Peroutka':'Tomáš Peroutka'};
@@ -254,8 +257,8 @@ const cls=(m)=>{if(!m[3])return'';const[a,b]=m[3].split(':').map(Number);const u
 const draw=f=>{document.getElementById('fix').innerHTML=F.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day"><h3>${d[0]} · ${d[1]}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
 draw('all');
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)}));
-const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['4','Tomáš Peroutka'],['5','Ján Goliaš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
-document.getElementById('squad').innerHTML=P.map(p=>`<div class="pl"><div class="num">${p[0]}</div><b>${p[1]}</b>${p[2]?`<span>${p[2]}</span>`:''}</div>`).join('');
+const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['3','Michal Hulcr','inj'],['4','Tomáš Peroutka'],['5','Ján Goliaš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
+document.getElementById('squad').innerHTML=P.map(p=>`<div class="pl"><div class="num">${p[0]}</div><b>${p[1]}</b>${p[2]=='inj'?`<span class="inj" title="Dlouhodobě zraněný">✚ zranění</span>`:p[2]?`<span>${p[2]}</span>`:''}</div>`).join('');
 const iso=(d,t)=>{const[D,M,Y]=d.split('.').map(x=>x.trim());const[h,mi]=t.split(':');return new Date(`${Y}-${M.padStart(2,'0')}-${D.padStart(2,'0')}T${h.padStart(2,'0')}:${mi}:00+01:00`)};
 const R=F.map(d=>({k:d[0],d:d[1],m:d[2]}));
 const done=R.filter(d=>d.m.every(m=>m[3])),last=done[done.length-1],nxt=R.find(d=>d.m.some(m=>!m[3]));
