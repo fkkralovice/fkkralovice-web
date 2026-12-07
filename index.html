@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>FK Královice – futsal</title>
 <style>
 @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
@@ -129,6 +133,22 @@ td b{font-family:"Barlow Condensed";font-size:20px}
 .ct p{margin:0 0 6px}
 footer{background:#060606;color:#9b968c;font-size:14px;padding:22px max(5vw,16px);text-align:center}
 footer img{height:34px;vertical-align:middle;margin-right:8px}
+/* popup (pozvánka) – nastavení je ve skriptu v objektu POP */
+.pop{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:16px}
+.pop[hidden]{display:none}
+.pop-card{position:relative;width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:5px solid var(--gold);background:linear-gradient(115deg,transparent 0 62%,#d9b24c26 62% 74%,transparent 74%),repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 22px),#0e0e0e;box-shadow:0 20px 60px #000}
+.pop-img{display:block;width:100%;height:auto}
+.pop-txt{padding:36px 34px 30px}
+.pop-k{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:18px;color:var(--gold)}
+.pop-txt h2{font-size:clamp(44px,5.6vw,68px);margin:6px 0 16px;color:#fff;text-shadow:0 3px 0 #000}
+.pop-txt p{margin:0 0 18px;color:#e4dfd3}
+.pop-i{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pop-i span{background:var(--gold);color:#111;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:20px;padding:4px 14px}
+.pop-i span.w{background:#fff}
+.pop-x{position:absolute;top:10px;right:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#111;font:600 30px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0008}
+.pop-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.pop-card{grid-template-columns:1fr}.pop-img{max-height:56vh;width:auto;max-width:100%;margin:0 auto}.pop-txt{padding:20px 18px 22px;text-align:center}.pop-i{justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.pop:not([hidden]) .pop-card{animation:popin .35s ease-out both}@keyframes popin{from{transform:translateY(16px) scale(.97);opacity:0}}}
 @media(prefers-reduced-motion:no-preference){.hero .crest{animation:rise .8s ease-out both}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
 </style>
 </head>
@@ -161,7 +181,8 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
     
   </div>
   <div>
-    <h2>Střelci</h2>
+    <h2 style="margin-bottom:6px">Střelci</h2>
+    <p class="comp">FK Královice · 2026/27</p>
     <ul class="sc-list" id="strelci" style="color:var(--ink)"></ul>
   </div>
 </div></section>
@@ -299,6 +320,21 @@ const K=[['Domácí',kit({sh:'#121212',sl:'#121212',cuff:'#4a4a4a',col:'#121212'
 ['Brankář – domácí',kit({sh:'#004225',sl:'#004225',cuff:'#4a4a4a',col:'#003219',vb:'#4a4a4a',pat:'d',v:1,dark:1,sp:'#d9b24c',shorts:'#151515',sdark:1,socks:'#151515'})],
 ['Brankář – venkovní',kit({sh:'#b3202a',sl:'#b3202a',cuff:'#f4f4f4',col:'#f4f4f4',pat:'h',dark:1,sp:'#fff',shorts:'#151515',sdark:1,socks:'#151515'})]];
 document.getElementById('kits').innerHTML=K.map(k=>`<div class="kit">${k[1]}<h3>${k[0]}</h3></div>`).join('');
+// POPUP – pozvánka při otevření webu (jednou za návštěvu). Novou pozvánku nastavíš úpravou POP; po čase „do“ se už neukazuje.
+const POP={do:'2027-01-02T19:00:00+01:00',img:'assets/pohar-union-slany.webp',alt:'Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný',
+k:'Pohár SFČR · regionální předkolo',h:'Pohárové derby',
+t:'Rok 2027 začneme pohárem! V regionálním předkole Poháru SFČR vyzveme FK Union Slaný z krajské soutěže. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit, každý hlas z tribuny se počítá!',
+i:['Sobota 2. 1. 2027','17:00','SH Háje Slaný']};
+if(POP&&Date.now()<new Date(POP.do).getTime()){
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-labelledby','pop-t');
+pop.innerHTML=`<div class="pop-card"><button class="pop-x" type="button" aria-label="Zavřít">×</button><img class="pop-img" src="${POP.img}" alt="${POP.alt}" width="1080" height="1350"><div class="pop-txt"><div class="pop-k">${POP.k}</div><h2 id="pop-t">${POP.h}</h2><p>${POP.t}</p><div class="pop-i">${POP.i.map((x,j)=>`<span class="${j==2?'w':''}">${x}</span>`).join('')}</div><a class="btn f" href="https://www.instagram.com/fk.kralovice/">Novinky na Instagramu</a></div></div>`;
+document.body.appendChild(pop);
+const esc=e=>{if(e.key=='Escape')close()};
+const close=()=>{pop.hidden=true;document.body.style.overflow='';document.removeEventListener('keydown',esc)};
+pop.addEventListener('click',e=>{if(e.target==pop||e.target.closest('.pop-x'))close()});
+let seen=false;try{seen=sessionStorage.getItem('fkk-pop')==POP.img;sessionStorage.setItem('fkk-pop',POP.img)}catch(e){}
+if(!seen)setTimeout(()=>{pop.hidden=false;document.body.style.overflow='hidden';document.addEventListener('keydown',esc);pop.querySelector('.pop-x').focus()},500)}
+
 }
 </script>
 </body>
