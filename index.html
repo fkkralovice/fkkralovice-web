@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>FK Královice – futsal</title>
+<meta name="claude:search" content="Klubový web futsalového týmu FK Královice z okresu Kladno. Obsahuje match centrum, tabulku a střelce, rozpis zápasů, sekci Pohár 2027 s plakátem a informacemi o zápase, soupisku, dresy, historii klubu, partnery a kontakty. Černo-zlatý design ve stylu webu sportovního klubu.">
 <style>
 @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
@@ -46,6 +47,39 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:4px}
 .links a:hover,.links a:focus-visible{background:#222;color:var(--gold);outline:none}
+.links a.cup{color:var(--gold)}
+/* pohár */
+.cupg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.cupg .poster{display:block;width:100%;height:auto;box-shadow:0 14px 40px #000a;border-bottom:5px solid var(--gold)}
+.cupk{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:18px;color:var(--gold)}
+.cupg h2{margin:4px 0 18px}
+#pohar{position:relative;overflow:hidden}
+#pohar::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 72%,#d9b24c1f 72% 84%,transparent 84%),repeating-linear-gradient(115deg,#ffffff06 0 2px,transparent 2px 22px);pointer-events:none}
+#pohar .wrap{position:relative}
+.cupv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;padding:22px 12px;margin-bottom:18px;border-top:3px solid var(--gold);background:radial-gradient(circle at 18% 45%,#d9b24c40,transparent 42%),radial-gradient(circle at 82% 45%,#c0392b40,transparent 42%),#141414}
+.cupv img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 10px #000c)}.cupv b{display:block;margin-top:8px;font-family:"Barlow Condensed";font-weight:800;font-style:italic;text-transform:uppercase;font-size:20px;letter-spacing:.5px}
+.cupv .x{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:44px;color:var(--gold);text-shadow:0 3px 0 #000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--gold);color:#111;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:21px;padding:4px 14px;transform:skewX(-10deg)}
+.chips span.w{background:#fff}
+.cupres{background:#1c1c1c;border-bottom:3px solid var(--gold);padding:12px 18px;margin:0 0 20px;display:inline-block}
+.cupres span{display:block;font-size:14px;color:#a9a394}.cupres.W span{color:var(--gold)}
+.cupres b{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:48px;line-height:1.1;color:#fff}
+.cupres div{font-size:14px;color:#d6d0c2}
+#pohar .cd{justify-content:flex-start;margin:0 0 20px}#pohar .cd div{background:#1c1c1c;border-bottom:3px solid var(--gold)}
+.road{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.road span{flex:1 1 140px;padding:10px 12px;background:#161616;font-size:14px;color:#a9a394}
+.road span b{display:block;color:#fff;font-size:15px}.road span.on{background:var(--gold);color:#3a2e0d}.road span.on b{color:#111}
+.cupi{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.cupi li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px 14px;background:#161616;border-left:4px solid var(--gold)}
+.cupi li.opp{background:radial-gradient(ellipse at 50% 50%,#c0392b38,#c0392b14 80%),#161616}
+.cupi span{font-size:14px;color:#a9a394}.cupi a{color:var(--gold)}
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
+.prog li b{font-family:"Barlow Condensed";font-size:20px;color:var(--gold)}
+.cupg h3{font-size:26px;color:#fff;margin:26px 0 8px}
+@media(max-width:820px){.cupg{grid-template-columns:minmax(0,1fr)}.cupg .poster{max-width:460px;margin:0 auto}}
+@media(max-width:600px){.cupi li{grid-template-columns:minmax(0,1fr);gap:2px}.cupv img{width:56px;height:56px}}
 
 /* hero */
 .hero{position:relative;background:var(--blk);color:#fff;overflow:hidden;min-height:min(78vh,640px);display:grid;place-items:center;text-align:center;padding:48px 16px 90px}
@@ -73,7 +107,9 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .cd b{display:block;font-family:"Barlow Condensed";font-size:30px;color:var(--gold);line-height:1}
 .cd span{font-size:12px}
 .meta{text-align:center;color:var(--mut);font-size:14px;margin-top:4px}
-.day.cupd h3{background:var(--gold);color:#111}
+.day.cupd h3{background:var(--gold);color:#111;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.day.cupd h3 .more{margin-left:auto;font-size:16px;text-decoration:none;padding:6px 10px;margin-block:-6px;border:2px solid #111;white-space:nowrap}
+.day.cupd h3 .more:hover,.day.cupd h3 .more:focus-visible{background:#111;color:var(--gold);outline:none}
 .box.cup{border-top:4px solid var(--gold)}
 .also{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;text-align:center}
 /* tables */
@@ -192,7 +228,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 <nav aria-label="Hlavní menu"><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.webp" alt="">FK Královice</a>
   <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M0 1h22M0 9h22M0 17h22" stroke="currentColor" stroke-width="2.5"/></svg></button>
-  <div class="links" id="menu"><a href="#zapasy">Zápasy</a><a href="#tabulka">Tabulka</a><a href="#tym">Tým</a><a href="#dresy">Dresy</a><a href="#klub">Klub</a><a href="#partneri">Partneři</a><a class="k" href="#kontakt">Kontakt</a></div>
+  <div class="links" id="menu"><a href="#zapasy">Zápasy</a><a href="#tabulka">Tabulka</a><a class="cup" href="#pohar">Pohár 2027</a><a href="#tym">Tým</a><a href="#dresy">Dresy</a><a href="#klub">Klub</a><a href="#partneri">Partneři</a><a class="k" href="#kontakt">Kontakt</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -229,6 +265,31 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
   <div class="tabs" role="group" aria-label="Filtr zápasů"><button data-f="all" aria-pressed="true">Vše</button><button data-f="next" aria-pressed="false">Nadcházející</button><button data-f="done" aria-pressed="false">Odehrané</button></div>
   <div id="fix"></div>
   <p class="note">Mistrovské zápasy se hrají ve sportovní hale Stochov, hrací čas 2× 15 minut. Předkolo Poháru SFČR se hraje ve sportovní hale Háje ve Slaném.</p>
+</div></section>
+
+<section class="band dark" id="pohar"><div class="wrap cupg">
+  <div>
+    <img class="poster" src="assets/pohar-union-slany.webp" alt="Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný" width="1080" height="1350" loading="lazy">
+    <h3>Program</h3>
+    <!-- PROGRAM: místo odstavce níže vlož řádky, např. <ul class="prog"><li><b>16:15</b>Otevření haly</li><li><b>17:00</b>Výkop zápasu</li></ul> -->
+    <p class="note" style="color:#a9a394">Program zápasového dne doplníme.</p>
+  </div>
+  <div>
+    <div class="cupk">Pohár Svazu futsalu České republiky 2027 · regionální předkolo</div>
+    <h2>Pohár 2027</h2>
+    <div class="cupv"><div><img src="assets/logo-sticker.webp" alt=""><b>FK Královice</b></div><div class="x">VS</div><div><img src="assets/union-slany.webp" alt=""><b>FK Union Slaný</b></div></div>
+    <div class="chips"><span>Sobota 2. 1. 2027</span><span class="w">17:00</span><span class="w">SH Háje Slaný</span></div>
+    <div class="cd" id="cupcd" aria-live="off" data-ko="1798905600000"><div><b class="d">–</b><span>dní</span></div><div><b class="h">–</b><span>hodin</span></div><div><b class="m">–</b><span>minut</span></div></div>
+    <p>Rok 2027 začneme pohárovým derby. V regionálním předkole Poháru Svazu futsalu České republiky vyzveme FK Union Slaný, účastníka Středočeského krajského přeboru. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit!</p>
+    <ul class="cupi">
+      <li><span>Termín</span><strong>Sobota 2. 1. 2027, 17:00</strong></li>
+      <li><span>Místo</span><div><strong>Sportovní hala Háje Slaný</strong><br>Václava Mouchy 2045, Slaný<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Sportovn%C3%AD+hala+H%C3%A1je%2C+V%C3%A1clava+Mouchy+2045%2C+Slan%C3%BD">Otevřít v Google Mapách →</a></div></li>
+      <li class="opp"><span>Soupeř</span><div><strong>FK Union Slaný</strong> · Středočeský krajský přebor<br><a href="https://www.facebook.com/fkunionslany/">Facebook soupeře →</a> &nbsp;·&nbsp; <a href="https://www.fkunion.cz/">Web soupeře →</a></div></li>
+      <li><span>2026</span><div>Předkolo Poháru SFČR 4. 1. 2026<br><strong>FK Královice – J&amp;S Praha 2:4</strong></div></li>
+    </ul>
+    <h3>Cesta pohárem</h3>
+    <div class="road"><span class="on"><b>Předkolo</b>2. 1. 2027 · Union Slaný</span><span><b>Regionální osmifinále</b>postupuje vítěz</span></div>
+  </div>
 </div></section>
 
 <section class="band goldb" id="tym"><div class="wrap">
@@ -320,7 +381,7 @@ const FN={'Vágner':'Pavel Vágner','Lisec':'Max Lisec','Grünwald':'Jan Grünwa
 const sc=Object.entries(G).map(([k,v])=>[FN[k]||k,v]).sort((a,b)=>b[1]-a[1]);
 document.getElementById('strelci').innerHTML=sc.map((s,i)=>`<li><span class="n">${i+1}.</span><div>${s[0]}<div class="bar" style="width:${s[1]/sc[0][1]*100}%"></div></div><b>${s[1]}</b></li>`).join('');
 const cls=(m)=>{if(!m[3])return'';const[a,b]=m[3].split(':').map(Number);const us=m[1]=='kr'?a:b,th=m[1]=='kr'?b:a;return us>th?'W':us<th?'L':'D'};
-const draw=f=>{document.getElementById('fix').innerHTML=FX.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day${d[3]?' cupd':''}"><h3>${d[0]} · ${d[1]}${d[3]?' · '+d[3]:''}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
+const draw=f=>{document.getElementById('fix').innerHTML=FX.map(d=>{const ms=d[2].filter(m=>f=='all'||(f=='done'?m[3]:!m[3]));if(!ms.length)return'';return `<div class="day${d[3]?' cupd':''}"><h3>${d[0]} · ${d[1]}${d[3]?' · '+d[3]+'<a class="more" href="#pohar">Více informací →</a>':''}</h3>${ms.map(m=>`<div class="fx"><span class="tme">${m[0]}</span><span>${m[1]=='kr'?'<b>'+N.kr+'</b>':N[m[1]]} – ${m[2]=='kr'?'<b>'+N.kr+'</b>':N[m[2]]}${m[4]?`<span class="g">⚽ ${m[4]}</span>`:''}</span><span class="res ${cls(m)}">${m[3]||'–:–'}</span></div>`).join('')}</div>`}).join('')};
 draw('all');
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)}));
 const P=[['13','Ondřej Hnilička','brankář'],['2','Michal Zelenka'],['3','Michal Hulcr','inj'],['5','Ján Goliaš'],['6','Rostislav Ježek'],['7','Pavel Vágner','kapitán'],['8','Lukáš Vaktor'],['9','Max Lisec'],['10','Jiří Gerhardt'],['11','Ivan Vaktor'],['15','Štěpán Náprstek'],['19','Tomáš Peroutka'],['23','Ondřej Ježek'],['27','Jan Grünwald'],['97','Jan Husnaj']];
@@ -345,6 +406,8 @@ C.forEach(c=>{const m=c[2][0],t=iso(c[1],m[0]).getTime();if(m[3]&&Date.now()-t>1
 UP.push([t,`<div class="box cup"><div class="lbl">${c[0]} · ${c[4]} ${c[1]} · ${c[3]}</div><div class="vs">${side(m[1])}${m[3]?`<div class="sc">${our(m)}</div>`:`<div class="sc" style="font-size:44px">${m[0]}</div>`}${side(m[2])}</div>${m[3]?(m[4]?`<div class="goals">⚽ ${m[4]}</div>`:''):CD(t)}</div>`])});
 UP.sort((a,b)=>a[0]-b[0]).forEach(x=>h+=x[1]);
 document.getElementById('mc').innerHTML=h;
+// Pohár 2027: jakmile je v C doplnené skóre (a střelci), místo odpočtu se v sekci Pohár ukáže výsledek
+{const m=C[0][2][0],el=document.getElementById('cupcd');if(m[3]&&el){const[a,b]=m[3].split(':').map(Number),r=cls(m);el.outerHTML=`<div class="cupres ${r}"><span>${r=='W'?'Výhra a postup!':r=='L'?'Konečný výsledek':'Výsledek'}</span><b>${our(m)}</b>${m[4]?`<div>⚽ ${m[4]}</div>`:''}</div>`}}
 const tick=()=>document.querySelectorAll('.cd[data-ko]').forEach(el=>{const K=+el.dataset.ko;if(!K)return;let s=Math.max(0,(K-Date.now())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);el.querySelector('.d').textContent=d;el.querySelector('.h').textContent=String(h).padStart(2,'0');el.querySelector('.m').textContent=String(m).padStart(2,'0')});
 tick();setInterval(tick,30000);
 let kid=0;
@@ -373,7 +436,7 @@ const K=[['Domácí',kit({sh:'#121212',sl:'#121212',cuff:'#4a4a4a',col:'#121212'
 ['Brankář – venkovní',kit({sh:'#b3202a',sl:'#b3202a',cuff:'#f4f4f4',col:'#f4f4f4',pat:'h',dark:1,sp:'#fff',shorts:'#151515',sdark:1,socks:'#151515'})]];
 document.getElementById('kits').innerHTML=K.map(k=>`<div class="kit">${k[1]}<h3>${k[0]}</h3></div>`).join('');
 // POPUP – pozvánka při otevření webu (jednou za návštěvu). Novou pozvánku nastavíš úpravou POP; po čase „do“ se už neukazuje.
-const POP={do:'2027-01-02T19:00:00+01:00',img:'assets/pohar-union-slany.webp',alt:'Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný',
+const POP={do:'2027-01-02T17:15:00+01:00',img:'assets/pohar-union-slany.webp',alt:'Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný',
 k:'Pohár SFČR · regionální předkolo',h:'Pohárové derby',
 t:'Rok 2027 začneme pohárem! V regionálním předkole Poháru SFČR vyzveme FK Union Slaný, účastníka Středočeského krajského přeboru. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit, každý hlas z tribuny se počítá!',
 i:['Sobota 2. 1. 2027','17:00','SH Háje Slaný']};
