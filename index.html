@@ -87,9 +87,10 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .hero .c{position:relative;z-index:2}
 .hero .crest{position:relative;width:clamp(140px,19vw,200px);margin:0 auto 10px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .hero .crest img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px #000c);transition:opacity .35s;-webkit-user-drag:none;-webkit-touch-callout:none}
-.hero .crest canvas{position:absolute;left:-20%;top:-20%;width:140%;height:140%;opacity:0;transition:opacity .35s;pointer-events:none}
-.hero .crest.on canvas{opacity:1}.hero .crest.on img{opacity:0;transition-delay:.25s}
-.hero h1{font-size:clamp(56px,11vw,124px);letter-spacing:1px;text-shadow:0 4px 0 #000}
+.hero canvas{position:absolute;opacity:0;transition:opacity .35s;pointer-events:none}
+.hero .on canvas{opacity:1}.hero .on>:not(canvas){opacity:0;transition-delay:.25s}
+.hero h1{position:relative;width:fit-content;margin:0 auto;white-space:nowrap;font-size:clamp(min(56px,16.5vw),11vw,124px);letter-spacing:.008em;text-shadow:0 4px 0 #000}
+.hero h1 span{display:block;transition:opacity .35s}
 .hero .sub{font-family:"Barlow Condensed";font-weight:600;font-size:clamp(18px,2.4vw,24px);letter-spacing:2px;color:#fff;text-shadow:0 2px 6px #000;margin:6px 0 24px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--gold);font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:19px;text-transform:uppercase;text-decoration:none;margin:4px;background:#000c;color:#fff;cursor:pointer}
 .btn.f{background:var(--gold);color:#111}
@@ -237,7 +238,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 <header class="hero" id="top">
   <div class="c">
     <div class="crest" id="crest"><img src="assets/logo-sticker.webp" alt="Erb FK Královice" width="580" height="690"></div>
-    <h1>FK Královice</h1>
+    <h1 id="title"><span>FK Královice</span></h1>
     <div class="sub">FUTSAL · OKRESNÍ SOUTĚŽ II. TŘÍDY KLADNO</div>
     <a class="btn f" href="#zapasy">Nejbližší zápas</a><a class="btn" href="#tabulka">Tabulka</a>
   </div>
@@ -456,8 +457,8 @@ if(!seen)setTimeout(()=>{pop.hidden=false;document.body.style.overflow='hidden';
 }
 </script>
 <script>
-// 3D erb v úvodu: načte se až po zbytku stránky; když se nepovede, zůstane obyčejné logo.
-addEventListener('load',()=>{const go=()=>import('./assets/logo3d.js').then(m=>{window.crest3d=m.mount(document.getElementById('crest'))}).catch(()=>{});'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,200)});
+// 3D erb a nápis v úvodu: načtou se až po zbytku stránky; když se nepovedou, zůstane obyčejné logo a text.
+addEventListener('load',()=>{const go=()=>import('./assets/logo3d.js?v=2').then(m=>{window.crest3d=m.crest(document.getElementById('crest'));window.title3d=m.title(document.getElementById('title'))}).catch(()=>{});'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,200)});
 </script>
 </body>
 </html>
