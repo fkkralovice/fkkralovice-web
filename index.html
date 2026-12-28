@@ -59,17 +59,13 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .cupv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;padding:22px 12px;margin-bottom:18px;border-top:3px solid var(--gold);background:radial-gradient(circle at 18% 45%,#d9b24c40,transparent 42%),radial-gradient(circle at 82% 45%,#c0392b40,transparent 42%),#141414}
 .cupv img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 10px #000c)}.cupv b{display:block;margin-top:8px;font-family:"Barlow Condensed";font-weight:800;font-style:italic;text-transform:uppercase;font-size:20px;letter-spacing:.5px}
 .cupv .x{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:44px;color:var(--gold);text-shadow:0 3px 0 #000}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chips span{background:var(--gold);color:#111;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:21px;padding:4px 14px;transform:skewX(-10deg)}
-.chips span.w{background:#fff}
 .cupres{background:#1c1c1c;border-bottom:3px solid var(--gold);padding:12px 18px;margin:0 0 20px;display:inline-block}
 .cupres span{display:block;font-size:14px;color:#a9a394}.cupres.W span{color:var(--gold)}
 .cupres b{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:48px;line-height:1.1;color:#fff}
 .cupres div{font-size:14px;color:#d6d0c2}
-#pohar .cd{justify-content:flex-start;margin:0 0 20px}#pohar .cd div{background:#1c1c1c;border-bottom:3px solid var(--gold)}
 .road{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .road span{flex:1 1 140px;padding:10px 12px;background:#161616;font-size:14px;color:#a9a394}
-.road span b{display:block;color:#fff;font-size:15px}.road span.on{background:var(--gold);color:#3a2e0d}.road span.on b{color:#111}
+.road span b{display:block;color:#fff;font-size:15px}
 .cupi{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none}
 .cupi li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px 14px;background:#161616;border-left:4px solid var(--gold)}
 .cupi li.opp{background:radial-gradient(ellipse at 50% 50%,#c0392b38,#c0392b14 80%),#161616}
@@ -80,16 +76,16 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,14px)}
 .prog small{display:block;font-size:14px;color:#a9a394;margin-top:2px}
 .prog li.ko{background:var(--gold);color:#111;border:0;margin-inline:-10px;padding-inline:10px}.prog li.ko b{color:#111}
 .cupb{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.cupb .btn{margin:0}#pohar .cupn{color:#a9a394}
-.cupx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 clamp(24px,4vw,48px);align-items:start;margin-top:14px}
-.cupx video{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:9/16;background:#000;border-bottom:5px solid var(--gold);box-shadow:0 14px 40px #000a}
+#cupvid{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;background:#000;border-bottom:5px solid var(--gold);box-shadow:0 14px 40px #000a}
 .prize{margin:8px 0 24px;padding:0;list-style:none;counter-reset:p}
 .prize li{counter-increment:p;display:block;position:relative;padding:11px 14px 11px 52px;margin-bottom:6px;background:#161616;font-weight:600}
 .prize li::before{content:counter(p);position:absolute;left:0;top:0;bottom:0;width:38px;display:grid;place-items:center;background:var(--gold);color:#111;font:italic 800 22px "Barlow Condensed",Impact,sans-serif}.prize a{color:var(--gold)}
-.tpart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;place-items:center;margin-top:8px;padding:22px;background:#fbf8f0}
-.tpart img{width:auto;height:auto;max-width:100%;max-height:52px}
+.tpart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px;place-items:center;margin-top:8px;padding:22px;background:#fbf8f0}
+.tpart img{width:auto;height:auto;max-width:100%;max-height:52px}.tpart img.mul{mix-blend-mode:multiply}
+@media(max-width:600px){.tpart{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #pozvanka,#program,#tombola{scroll-margin-top:80px}
-.cupx h3,.cupg h3{font-size:26px;color:#fff;margin:26px 0 8px}
-@media(max-width:820px){.cupx{grid-template-columns:minmax(0,1fr)}.cupx video{margin:0 auto}.cupg{grid-template-columns:minmax(0,1fr)}.cupg .poster{max-width:460px;margin:0 auto}}
+.cupg h3{font-size:26px;color:#fff;margin:26px 0 8px}
+@media(max-width:820px){#cupvid{margin:0 auto}.cupg{grid-template-columns:minmax(0,1fr)}.cupg .poster{max-width:460px;margin:0 auto}}
 @media(max-width:600px){.cupi li{grid-template-columns:minmax(0,1fr);gap:2px}.cupv img{width:56px;height:56px}}
 
 /* hero */
@@ -285,7 +281,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
 <section class="band dark" id="pohar"><div class="wrap cupg">
   <div>
     <img class="poster" src="assets/pohar-union-slany.webp" alt="Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný" width="1080" height="1350" loading="lazy">
-    <div class="cupb"><a class="btn f" href="#pozvanka">Video-pozvánka</a><a class="btn" href="#tombola">Tombola</a></div>
+    <div class="cupb"><a class="btn" href="#pozvanka">Video-pozvánka</a><a class="btn" href="#tombola">Tombola</a></div>
     <h3 id="program">Program večera</h3>
     <ul class="prog">
       <li><b>16:15</b><div><strong>Otevření haly</strong><small>Zahájení prodeje lístků do tomboly, otevřen dětský koutek a sportbar</small></div></li>
@@ -300,31 +296,25 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
     </ul>
     <p class="note cupn">Časy jsou od poločasové přestávky orientační v závislosti na vývoji utkání. Večerem bude provázet moderátor.</p>
     <a class="btn" style="margin-left:0" href="assets/program-pohar-2027.pdf">Program v PDF</a>
+    <div id="pozvanka">
+      <h3>Video-pozvánka</h3>
+      <video id="cupvid" controls playsinline preload="none" poster="assets/pohar-pozvanka.webp" src="assets/pohar-pozvanka.mp4" width="720" height="1280" aria-label="Video-pozvánka na pohárové derby FK Královice – FK Union Slaný"></video>
+    </div>
   </div>
   <div>
     <div class="cupk">Pohár Svazu futsalu České republiky 2027 · regionální předkolo</div>
     <h2>Pohár 2027</h2>
     <div class="cupv"><div><img src="assets/logo-sticker.webp" alt=""><b>FK Královice</b></div><div class="x">VS</div><div><img src="assets/union-slany.webp" alt=""><b>FK Union Slaný</b></div></div>
-    <div class="chips"><span>Sobota 2. 1. 2027</span><span class="w">17:00</span><span class="w">SH Háje Slaný</span></div>
-    <div class="cd" id="cupcd" aria-live="off" data-ko="1798905600000"><div><b class="d">–</b><span>dní</span></div><div><b class="h">–</b><span>hodin</span></div><div><b class="m">–</b><span>minut</span></div></div>
+    <div id="cupcd" hidden></div><!-- po zápase sem skript vloží výsledek se střelci -->
     <p>Rok 2027 začneme pohárovým derby. V regionálním předkole Poháru Svazu futsalu České republiky vyzveme FK Union Slaný, účastníka Středočeského krajského přeboru. Vítěz postoupí do regionálního osmifinále. Přijďte nás podpořit!</p>
     <ul class="cupi">
       <li><span>Termín</span><strong>Sobota 2. 1. 2027, 17:00</strong></li>
       <li><span>Místo</span><div><strong>Sportovní hala Háje Slaný</strong><br>Václava Mouchy 2045, Slaný<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Sportovn%C3%AD+hala+H%C3%A1je%2C+V%C3%A1clava+Mouchy+2045%2C+Slan%C3%BD">Otevřít v Google Mapách →</a><br>Parkování u haly zdarma</div></li>
       <li><span>Vstupné</span><div><strong>Dobrovolné</strong><br>Hala se otevírá v 16:15</div></li>
       <li class="opp"><span>Soupeř</span><div><strong>FK Union Slaný</strong> · Středočeský krajský přebor<br><a href="https://www.facebook.com/fkunionslany/">Facebook soupeře →</a> &nbsp;·&nbsp; <a href="https://www.fkunion.cz/">Web soupeře →</a></div></li>
-      <li><span>2026</span><div>Předkolo Poháru SFČR 4. 1. 2026<br><strong>FK Královice – J&amp;S Praha 2:4</strong></div></li>
     </ul>
     <h3>Cesta pohárem</h3>
-    <div class="road"><span class="on"><b>Předkolo</b>2. 1. 2027 · Union Slaný</span><span><b>Regionální osmifinále</b>postupuje vítěz</span></div>
-  </div>
-</div>
-<div class="wrap cupx">
-  <div id="pozvanka">
-    <h3>Video-pozvánka</h3>
-    <video id="cupvid" controls playsinline preload="none" poster="assets/pohar-pozvanka.webp" src="assets/pohar-pozvanka.mp4" width="720" height="1280" aria-label="Video-pozvánka na pohárové derby FK Královice – FK Union Slaný"></video>
-  </div>
-  <div>
+    <div class="road"><span><b>Předkolo</b>2. 1. 2027 · Union Slaný</span><span><b>Regionální osmifinále</b>postupuje vítěz</span></div>
     <h3>Dětský koutek</h3>
     <p>Po celý večer bude v hale otevřený dětský koutek. Děti si mohou vyzkoušet hobbyhorsing, při kterém se jezdí a skáče s koněm na tyči, a zapojit se do dětských her a soutěží. V koutku se zároveň vydávají výhry z tomboly.</p>
     <h3 id="tombola">Tombola</h3>
@@ -338,7 +328,7 @@ footer img{height:34px;vertical-align:middle;margin-right:8px}
       <li>Poukázka na <a href="https://www.kralovickydvur.cz/12-projizdky-kocarem">romantickou vyjížďku kočárem</a></li>
     </ol>
     <div class="cupk">Partneři tomboly</div>
-    <div class="tpart"><img src="assets/t-csob.webp" alt="ČSOB" width="181" height="140" loading="lazy"><img src="assets/t-generace.webp" alt="Generace – centrum vzdělávání ve Slaném" width="467" height="101" loading="lazy"><img src="assets/t-dvur.webp" alt="Jezdecké centrum Královický dvůr" width="366" height="119" loading="lazy"><img src="assets/t-linet.webp" alt="Linet" width="308" height="57" loading="lazy"><img src="assets/t-macron.webp" alt="Macron" width="135" height="119" loading="lazy"><img src="assets/t-vinarstvi.webp" alt="Vinařství pod Hradem" width="326" height="119" loading="lazy"></div>
+    <div class="tpart"><img src="assets/t-csob.webp" alt="ČSOB" width="181" height="140" loading="lazy"><img src="assets/t-generace.webp" alt="Generace – centrum vzdělávání ve Slaném" width="467" height="101" loading="lazy"><img src="assets/t-dvur.webp" alt="Jezdecké centrum Královický dvůr" width="366" height="119" loading="lazy"><img class="mul" src="assets/t-konecranes.webp" alt="Konecranes" width="508" height="60" loading="lazy"><img src="assets/t-linet.webp" alt="Linet" width="308" height="57" loading="lazy"><img src="assets/t-macron.webp" alt="Macron" width="135" height="119" loading="lazy"><img class="mul" src="assets/t-toitoi.webp" alt="TOI TOI" width="200" height="240" loading="lazy"><img src="assets/t-vinarstvi.webp" alt="Vinařství pod Hradem" width="326" height="119" loading="lazy"></div>
   </div>
 </div></section>
 
