@@ -485,8 +485,10 @@ const K=[['Domácí',kit({sh:'#121212',sl:'#121212',cuff:'#4a4a4a',col:'#121212'
 ['Brankář – domácí',kit({sh:'#004225',sl:'#004225',cuff:'#4a4a4a',col:'#003219',vb:'#4a4a4a',pat:'d',v:1,dark:1,sp:'#d9b24c',shorts:'#151515',sdark:1,socks:'#151515'})],
 ['Brankář – venkovní',kit({sh:'#b3202a',sl:'#b3202a',cuff:'#f4f4f4',col:'#f4f4f4',pat:'h',dark:1,sp:'#fff',shorts:'#151515',sdark:1,socks:'#151515'})]];
 document.getElementById('kits').innerHTML=K.map(k=>`<div class="kit">${k[1]}<h3>${k[0]}</h3></div>`).join('');
-// Video-pozvánka: když prohlížeč video nepřehraje přímo, stáhne se celé a zkusí se znovu.
-{const v=document.getElementById('cupvid');v.addEventListener('error',()=>fetch(v.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.play().catch(()=>{})}).catch(()=>{}),{once:true})}
+// Video-pozvánka: hosting neposílá video po částech, což Safari (iPhone) vyžaduje. Tam se proto video stáhne celé, když se k němu návštěvník blíží.
+{const v=document.getElementById('cupvid');let p;const all=()=>p||(p=fetch('assets/pohar-pozvanka.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(()=>{p=null}));
+if(/Apple/.test(navigator.vendor)&&'IntersectionObserver' in window)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();all()}},{rootMargin:'1200px'}).observe(v);
+v.addEventListener('error',all,{once:true})}
 // POPUP – pozvánka při otevření webu (jednou za návštěvu). Novou pozvánku nastavíš úpravou POP; po čase „do“ se už neukazuje.
 const POP={do:'2027-01-02T17:15:00+01:00',img:'assets/pohar-union-slany.webp',alt:'Plakát: Pohárové derby FK Královice – FK Union Slaný, sobota 2. 1. 2027 v 17:00, sportovní hala Háje Slaný',
 k:'Pohár SFČR · regionální předkolo',h:'Pohárové derby',
