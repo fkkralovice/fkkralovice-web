@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Statistiky webu – FK Královice</title><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(/assets/fonts/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:400;src:url(/assets/fonts/inter-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Inter;font-weight:600;src:url(/assets/fonts/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(/assets/fonts/inter-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{color-scheme:light;--bar:#a07a1f;--ink:#141414;--mut:#5f5a50;--line:#e2dccd}*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+header{background:#0e0e0e;color:#fff;border-bottom:4px solid #d9b24c}header div{display:flex;align-items:center;gap:12px}header img{height:44px}h1{font-size:19px;margin:0}
+.w{max-width:1080px;margin:0 auto;padding:14px 16px}.f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.f button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}.f button[aria-pressed=true]{background:#0e0e0e;color:#fff}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.c{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}.k span,.s{color:var(--mut);font-size:13px}.k b{display:block;font-size:27px;line-height:1.2}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.wide{grid-column:1/-1}h2{font-size:16px;margin:0 0 2px}.s{margin:0 0 10px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0}.r span{overflow-wrap:anywhere}.r small{color:var(--mut)}.r i{grid-column:1/-1;height:8px;background:#f0ece2;border-radius:4px;overflow:hidden}.r i:before{content:"";display:block;height:100%;width:var(--p);background:var(--bar);border-radius:4px}
+.ch{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid #b9b2a2;position:relative}.ch div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0}.ch u{display:block;width:100%;max-width:34px;background:var(--bar);border-radius:4px 4px 0 0}.ch div:hover u,.ch div:focus u{background:#0e0e0e}.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:4px}
+#tip{position:fixed;pointer-events:none;background:#0e0e0e;color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;display:none;z-index:9;white-space:pre}label{display:flex;gap:8px;align-items:center;margin:14px 0;min-height:40px}input{width:18px;height:18px}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="w"><img src="/assets/logo.webp" alt=""><h1>Statistiky webu</h1></div></header>
+<main class="w"><div class="f" role="group" aria-label="Období"><button data-d="1">Dnes</button><button data-d="7">7 dní</button><button data-d="30">30 dní</button><button data-d="90">90 dní</button><button data-d="365">Rok</button></div>
+<div id="o">Načítám…</div>
+<label><input type="checkbox" id="no"> Nepočítat moje návštěvy z tohoto zařízení</label>
+<p class="s">Čas běží jen při otevřené stránce a zastaví se po 30 s bez pohybu. Lidé se počítají po dnech: kdo přijde ve dva dny, je tu dvakrát. Bez cookies a bez ukládání IP adres.</p></main><div id="tip"></div>
+<script>
+const $=x=>document.getElementById(x),E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=()=>location.hash.replace(/^#k=/,''),T=s=>s<60?s+' s':s<3600?Math.floor(s/60)+' min '+(s%60?s%60+' s':''):Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min',D=d=>{const[y,m,x]=d.split('-');return +x+'. '+ +m+'.'};
+const SRC={'':'Přímo nebo neznámý odkaz','instagram.com':'Instagram','facebook.com':'Facebook','google.com':'Google','seznam.cz':'Seznam','search.seznam.cz':'Seznam'};
+const list=(a,f)=>{const m=Math.max(1,...a.map(x=>x.v));return a.length?a.map(x=>`<div class="r"><span>${E(x.l)}${x.s?` <small>${E(x.s)}</small>`:''}</span><b>${E(f?f(x.v):x.v)}</b><i style="--p:${x.v/m*100}%"></i></div>`).join(''):'<p class="s">Zatím žádná data.</p>'};
+const cols=(a,ax)=>{const m=Math.max(1,...a.map(x=>x.v));return `<div class="ch">${a.map(x=>`<div tabindex="0" data-t="${E(x.t)}" aria-label="${E(x.t)}"><u style="height:${x.v/m*100}%"></u></div>`).join('')}</div><div class="ax">${ax.map(x=>`<span>${x}</span>`).join('')}</div>`};
+const card=(h,s,b,w)=>`<section class="c${w?' wide':''}"><h2>${h}</h2><p class="s">${s}</p>${b}</section>`;
+async function load(n){document.querySelectorAll('.f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==n));
+let r,x;try{r=await fetch('/t/data?days='+n,{headers:{authorization:'Bearer '+key()}});if(r.status==401){$('o').textContent='Přehled se otevírá jen přes celý tajný odkaz.';return}if(!r.ok)throw 0;x=await r.json()}catch(e){$('o').textContent='Data se nepodařilo načíst. Zkus stránku obnovit.';return}
+const refs={};x.refs.forEach(([k,v])=>{const l=SRC[k]||k;refs[l]=(refs[l]||0)+v});const hm=Math.max(...x.hours);
+$('o').innerHTML=`<div class="k"><div class="c"><span>Návštěvy</span><b>${x.visits}</b></div><div class="c"><span>Lidé</span><b>${x.people}</b></div><div class="c"><span>Běžný čas na webu (medián)</span><b>${T(x.median)}</b></div><div class="c"><span>Průměrný čas</span><b>${T(x.avg)}</b></div><div class="c"><span>Kam až dojedou</span><b>${x.depth} %</b></div><div class="c"><span>Odešli do 10 s</span><b>${x.quick} %</b></div></div>
+<div class="g">${n>1?card('Návštěvy po dnech','Nejvyšší sloupec: '+Math.max(0,...x.days.map(d=>d[1])),cols(x.days.map(d=>({v:d[1],t:D(d[0])+'\nnávštěvy: '+d[1]+'\nlidé: '+d[2]})),x.days.length?[D(x.days[0][0]),D(x.days.at(-1)[0])]:[]),1):''}
+${card('Kde tráví nejvíc času','Celkový čas, v závorce průměr na návštěvu, která sekci viděla',list(x.sections.map(s=>({l:s[0],v:s[1],s:'(ø '+T(Math.round(s[1]/s[2]))+')'})),T))}
+${card('Kam klikají','Tlačítka a odkazy, ale i hráči, dresy a partneři, kteří odkaz nemají',list(x.clicks.map(c=>({l:c[1],s:c[0],v:c[2]}))))}
+${card('Odkud přišli','Počet návštěv',list(Object.entries(refs).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v}))))}
+${card('Zařízení','Počet návštěv',list(x.devs.map(([l,v])=>({l:l[0].toUpperCase()+l.slice(1),v}))))}
+${card('V kolik hodin chodí',hm?'Nejvíc mezi '+x.hours.indexOf(hm)+':00 a '+(x.hours.indexOf(hm)+1)+':00':'Zatím žádná data.',cols(x.hours.map((v,i)=>({v,t:i+':00–'+(i+1)+':00\nnávštěvy: '+v})),['0:00','6:00','12:00','18:00','24:00']),1)}</div>${x.first?`<p class="s" style="margin-top:12px">Měří se od ${D(x.first)} ${x.first.slice(0,4)}</p>`:''}`}
+document.querySelectorAll('.f button').forEach(b=>b.onclick=()=>load(+b.dataset.d));
+const tip=e=>{const t=e.target.closest?.('[data-t]'),p=$('tip');if(!t){p.style.display='none';return}p.textContent=t.dataset.t;p.style.display='block';const b=t.getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,b.left+b.width/2-p.offsetWidth/2))+'px';p.style.top=Math.max(6,b.top-p.offsetHeight-4)+'px'};
+['mouseover','focusin','click'].forEach(e=>document.addEventListener(e,tip));
+if(key()){try{if(localStorage.getItem('fkk-nostat')===null)localStorage.setItem('fkk-nostat','1');$('no').checked=localStorage.getItem('fkk-nostat')=='1'}catch(e){}}
+$('no').onchange=e=>{try{localStorage.setItem('fkk-nostat',e.target.checked?'1':'0')}catch(x){}};
+load(7);
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  // Web je statický (index.html + assets). Worker obsluhuje jen /t (měření návštěvnosti) a /t/data (data pro /statistiky).
+  "name": "fkkralovice-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/t", "/t/*"] },
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }]
+}
